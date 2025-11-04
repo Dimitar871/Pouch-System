@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solution 3: Modular Hybrid System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            font-size: 1.2em;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .highlight-box h2 {
+            margin-bottom: 10px;
+        }
+        .system-diagram {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+        .system-diagram h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .hybrid-flow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .module {
+            background: white;
+            border: 3px solid #4facfe;
+            border-radius: 15px;
+            padding: 20px;
+            width: calc(33.333% - 20px);
+            min-width: 280px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .module:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .module-type {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #4facfe;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        .module-type.robot {
+            background: #f093fb;
+        }
+        .module-type.conveyor {
+            background: #667eea;
+        }
+        .module-type.semi-auto {
+            background: #feca57;
+        }
+        .module h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-right: 80px;
+        }
+        .module img {
+            width: 100%;
+            height: 140px;
+            object-fit: contain;
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+        .module-description {
+            color: #555;
+            font-size: 0.9em;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+        .module-specs {
+            background: #e9ecef;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.85em;
+        }
+        .module-specs ul {
+            margin-left: 15px;
+            color: #495057;
+        }
+        .connection-arrow {
+            text-align: center;
+            font-size: 30px;
+            color: #4facfe;
+            margin: 10px 0;
+            width: 100%;
+        }
+        .phase-section {
+            margin: 40px 0;
+        }
+        .phase-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .phase-header h3 {
+            margin: 0;
+            font-size: 1.5em;
+        }
+        .phase-badge {
+            background: rgba(255,255,255,0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+        .advantages {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 25px;
+            margin-top: 40px;
+            border-radius: 8px;
+        }
+        .advantages h3 {
+            color: #155724;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .advantage-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid #28a745;
+        }
+        .advantage-item h4 {
+            color: #28a745;
+            margin-bottom: 8px;
+        }
+        .scaling-path {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 25px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+        .scaling-path h3 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+        .scale-phases {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .scale-phase {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .scale-phase h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        .scale-phase .cost {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #28a745;
+            margin: 10px 0;
+        }
+        .cost-estimate {
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+            border-left: 4px solid #00acc1;
+            padding: 25px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+        .cost-estimate h3 {
+            color: #006064;
+            margin-bottom: 15px;
+        }
+        .recommendation {
+            background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border: 3px solid #4caf50;
+        }
+        .recommendation h3 {
+            color: #1b5e20;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            text-align: center;
+        }
+        .recommendation-content {
+            color: #2e7d32;
+            line-height: 1.7;
+            font-size: 1.05em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" style="display: inline-block; margin-bottom: 20px; color: #4facfe; text-decoration: none; font-weight: bold; font-size: 1.1em;">← Back to Overview</a>
+        <h1>Solution 3: Modular Hybrid System</h1>
+        <p class="subtitle">Best of Both Worlds - Scalable, Flexible, and Cost-Optimized</p>
+
+        <div class="highlight-box">
+            <h2>The Smart Approach</h2>
+            <p>Start with essential automation and scale up as your production grows. Combine reliable conveyor systems with strategic robotic integration for optimal efficiency and investment protection.</p>
+        </div>
+
+        <div class="phase-section">
+            <div class="phase-header">
+                <h3>Phase 1: Initial Setup</h3>
+                <span class="phase-badge">€180K - €280K</span>
+            </div>
+            <div class="hybrid-flow">
+                <div class="module">
+                    <span class="module-type conveyor">Conveyor</span>
+                    <h3>Magazine & Feed</h3>
+                    <img src="https://images.unsplash.com/photo-1565883222439-6423c84d2faa?w=300&h=300&fit=crop" alt="Magazine">
+                    <div class="module-description">
+                        Semi-automatic magazine with manual loading. PU conveyor belt with carriers feeds pouches to labeling station.
+                    </div>
+                    <div class="module-specs">
+                        <ul>
+                            <li>Manual pouch loading</li>
+                            <li>PU conveyor: 3m length</li>
+                            <li>Adjustable speed control</li>
+                            <li>Pouch detection sensors</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <span class="module-type conveyor">Conveyor</span>
+                    <h3>Labeling Station</h3>
+                    <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=300&h=300&fit=crop" alt="Labeling">
+                    <div class="module-description">
+                        Automatic labeling with conveyor positioning. Vision sensor confirms label placement before advancing.
+                    </div>
+                    <div class="module-specs">
+                        <ul>
+                            <li>Auto label applicator</li>
+                            <li>Vision verification</li>
+                            <li>Speed: 30-40 labels/min</li>
+                            <li>Integrated with conveyor</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <span class="module-type semi-auto">Semi-Auto</span>
+                    <h3>Filling Station</h3>
+                    <img src="https://unifiedflex.com/wp-content/uploads/2024/07/Stand-Up-Pouch-Machines-Doy-Rotary.jpg" alt="Filling">
+                    <div class="module-description">
+                        Unified Flex Doy Rotary for efficient filling. Operator assists with pouch positioning initially.
+                    </div>
+                    <div class="module-specs">
+                        <ul>
+                            <li>Rotary filling: 25-35 bags/min</li>
+                            <li>Semi-auto pouch feed</li>
+                            <li>Integrated sealing</li>
+                            <li>Touch screen control</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="connection-arrow">→</div>
+
+                <div class="module">
+                    <span class="module-type conveyor">Conveyor</span>
+                    <h3>Output Collection</h3>
+                    <img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=300&h=300&fit=crop" alt="Output">
+                    <div class="module-description">
+                        Modular belt conveyor carries finished pouches to collection area. Manual quality check and boxing.
+                    </div>
+                    <div class="module-specs">
+                        <ul>
+                            <li>Modular plastic belt</li>
+                            <li>Manual quality inspection</li>
+                            <li>Collection bins</li>
+                            <li>Easy box loading</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="phase-section">
+            <div class="phase-header">
+                <h3>Phase 2: Strategic Automation</h3>
+                <span class="phase-badge">+€120K - €180K</span>
+            </div>
+            <div class="hybrid-flow">
+                <div class="module">
+                    <span class="module-type robot">Robot</span>
+                    <h3>Robot 1: Feed to Label</h3>
+                    <img src="https://alfarobot.com/wp-content/uploads/2022/11/Phoenix-series-1.jpg" alt="Robot 1">
+                    <div class="module-description">
+                        Add Phoenix swing-arm robot to automate pouch pickup from magazine and precise placement on labeling conveyor.
+                    </div>
+                    <div class="module-specs">
+                        <ul>
+                            <li>Swing-arm configuration</li>
+                            <li>Vacuum gripper system</li>
+                            <li>Cycle time: 2-3 sec</li>
+                            <li>Vision-guided pickup</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <span class="module-type robot">Robot</span>
+                    <h3>Robot 2: Label to Fill</h3>
+                    <img src="https://alfarobot.com/wp-content/uploads/2022/11/Titan-Series-CNC-AC-Servo-Beam-Robot-1.png" alt="Robot 2">
+                    <div class="module-description">
+                        Titan beam robot transfers labeled pouches to filling station, eliminating operator intervention.
+                    </div>
+                    <div class="module-specs">
+                        <ul>
+                            <li>Beam robot design</li>
+                            <li>Precise positioning</li>
+                            <li>Multi-size handling</li>
+                            <li>CNC servo control</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <span class="module-type">Upgrade</span>
+                    <h3>Quality Inspection</h3>
+                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=300&h=200&fit=crop" alt="Inspection">
+                    <div class="module-description">
+                        Add vision inspection system on output conveyor. Automated reject mechanism for defective pouches.
+                    </div>
+                    <div class="module-specs">
+                        <ul>
+                            <li>Multi-camera vision</li>
+                            <li>Seal integrity check</li>
+                            <li>Label verification</li>
+                            <li>Auto reject system</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="phase-section">
+            <div class="phase-header">
+                <h3>Phase 3: Full Automation</h3>
+                <span class="phase-badge">+€80K - €120K</span>
+            </div>
+            <div class="hybrid-flow">
+                <div class="module">
+                    <span class="module-type robot">Robot</span>
+                    <h3>Robot 3: Sorting & Boxing</h3>
+                    <img src="https://alfarobot.com/wp-content/uploads/2022/11/redstone.png" alt="Robot 3">
+                    <div class="module-description">
+                        Redstone traverse robot automates final sorting, stacking, and box loading. Eliminates manual handling.
+                    </div>
+                    <div class="module-specs">
+                        <ul>
+                            <li>High-speed sorting</li>
+                            <li>Pattern stacking</li>
+                            <li>Auto box loading</li>
+                            <li>Palletizing ready</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <span class="module-type">Upgrade</span>
+                    <h3>Advanced Magazine</h3>
+                    <img src="https://images.unsplash.com/photo-1565883222439-6423c84d2faa?w=300&h=200&fit=crop&hue=270" alt="Advanced Magazine">
+                    <div class="module-description">
+                        Upgrade to fully automatic magazine with bulk pouch loading and orientation system.
+                    </div>
+                    <div class="module-specs">
+                        <ul>
+                            <li>Bulk pouch loading</li>
+                            <li>Auto orientation</li>
+                            <li>High capacity: 2000+</li>
+                            <li>Minimal refill downtime</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <span class="module-type">Integration</span>
+                    <h3>Industry 4.0 Suite</h3>
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=300&h=200&fit=crop" alt="Control">
+                    <div class="module-description">
+                        Central control system with real-time monitoring, production analytics, and predictive maintenance.
+                    </div>
+                    <div class="module-specs">
+                        <ul>
+                            <li>SCADA system</li>
+                            <li>Real-time dashboards</li>
+                            <li>OEE tracking</li>
+                            <li>Remote monitoring</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="advantages">
+            <h3>Why Hybrid Modular Approach is Optimal:</h3>
+            <div class="advantage-grid">
+                <div class="advantage-item">
+                    <h4>Phased Investment</h4>
+                    <p>Spread capital expenditure over time. Start producing revenue with Phase 1 before investing in Phase 2 & 3. Lower financial risk.</p>
+                </div>
+                <div class="advantage-item">
+                    <h4>Proven First, Scale Later</h4>
+                    <p>Test and validate your production process with Phase 1. Identify bottlenecks before automating. Data-driven decision making for Phase 2.</p>
+                </div>
+                <div class="advantage-item">
+                    <h4>Flexible Scaling</h4>
+                    <p>Add robots only where needed. Mix conveyor and robotic systems optimally. Adapt to changing production demands easily.</p>
+                </div>
+                <div class="advantage-item">
+                    <h4>Operator Training Path</h4>
+                    <p>Team learns basic system first. Gradual skill development as automation increases. Smooth transition, minimal resistance to change.</p>
+                </div>
+                <div class="advantage-item">
+                    <h4>Production Continuity</h4>
+                    <p>Add Phase 2 & 3 upgrades during scheduled downtime. No need for complete line shutdown. Maintain customer deliveries throughout upgrades.</p>
+                </div>
+                <div class="advantage-item">
+                    <h4>Technology Future-Proofing</h4>
+                    <p>Latest robot technology when you scale (1-2 years later). Benefit from price reductions and improvements. Avoid obsolescence risk.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="scaling-path">
+            <h3>Investment & Scaling Timeline</h3>
+            <div class="scale-phases">
+                <div class="scale-phase">
+                    <h4>Phase 1 (Month 0-3)</h4>
+                    <div class="cost">€180K - €280K</div>
+                    <ul style="text-align: left; margin-left: 20px; font-size: 0.9em;">
+                        <li>Basic conveyor system</li>
+                        <li>Semi-auto filling</li>
+                        <li>25-35 bags/min</li>
+                        <li>2-3 operators</li>
+                        <li>ROI: Start immediately</li>
+                    </ul>
+                </div>
+                <div class="scale-phase">
+                    <h4>Phase 2 (Month 6-12)</h4>
+                    <div class="cost">+€120K - €180K</div>
+                    <ul style="text-align: left; margin-left: 20px; font-size: 0.9em;">
+                        <li>Add 2 robots</li>
+                        <li>Quality vision system</li>
+                        <li>35-45 bags/min</li>
+                        <li>1-2 operators</li>
+                        <li>ROI: 18-24 months</li>
+                    </ul>
+                </div>
+                <div class="scale-phase">
+                    <h4>Phase 3 (Month 12-18)</h4>
+                    <div class="cost">+€80K - €120K</div>
+                    <ul style="text-align: left; margin-left: 20px; font-size: 0.9em;">
+                        <li>Full automation</li>
+                        <li>Industry 4.0</li>
+                        <li>45-60 bags/min</li>
+                        <li>1 operator (monitoring)</li>
+                        <li>ROI: 24-30 months</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="cost-estimate">
+            <h3>Total Investment Breakdown:</h3>
+            <p><strong>Complete System (All 3 Phases): €380,000 - €580,000</strong></p>
+            <div style="margin-top: 15px;">
+                <p><strong>Phase 1 Components:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>PU Conveyor belts & carriers: €20,000 - €35,000</li>
+                    <li>Modular output conveyor: €12,000 - €20,000</li>
+                    <li>Automatic labeling machine: €25,000 - €40,000</li>
+                    <li>Unified Flex Doy Rotary filler: €90,000 - €130,000</li>
+                    <li>Control system & sensors: €18,000 - €30,000</li>
+                    <li>Installation & training: €15,000 - €25,000</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>Phase 2 Additions:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Robot 1 (Phoenix): €35,000 - €50,000</li>
+                    <li>Robot 2 (Titan): €40,000 - €55,000</li>
+                    <li>Vision inspection system: €25,000 - €40,000</li>
+                    <li>Integration & programming: €20,000 - €35,000</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>Phase 3 Additions:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Robot 3 (Redstone): €35,000 - €50,000</li>
+                    <li>Advanced magazine system: €20,000 - €30,000</li>
+                    <li>Industry 4.0 control suite: €15,000 - €25,000</li>
+                    <li>Integration & optimization: €10,000 - €15,000</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="recommendation">
+            <h3>💡 Our Recommendation</h3>
+            <div class="recommendation-content">
+                <p><strong>START WITH PHASE 1</strong> to establish production capability and generate revenue immediately. This provides a solid foundation while keeping initial investment manageable.</p>
+                <br>
+                <p><strong>EVALUATE AFTER 3-6 MONTHS:</strong> Analyze production data, identify bottlenecks, and determine which automation (Phase 2) will provide maximum ROI based on actual operational experience.</p>
+                <br>
+                <p><strong>SCALE STRATEGICALLY:</strong> Add Phase 2 robots at proven bottleneck points. This targeted approach ensures each automation investment directly addresses real production constraints, not theoretical ones.</p>
+                <br>
+                <p><strong>OPTIMIZE BEFORE FINALIZING:</strong> Phase 3 should only be implemented after Phases 1 & 2 are fully optimized. This ensures maximum efficiency and prevents over-automation of processes that may not require it.</p>
+                <br>
+                <p style="font-weight: bold; color: #1b5e20; font-size: 1.1em;">Total timeline to full automation: 12-18 months | Total investment spread over time | Lower risk, higher success rate</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding-top: 30px; border-top: 2px solid #dee2e6;">
+            <a href="index.html" style="display: inline-block; padding: 15px 40px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; text-decoration: none; border-radius: 10px; font-weight: bold; font-size: 1.1em; transition: transform 0.3s ease;">← Back to Overview</a>
+        </div>
+    </div>
+</body>
+</html>

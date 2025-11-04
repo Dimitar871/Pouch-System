@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pouch System Solutions - Overview & Comparison</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 50px;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        h1 {
+            color: #2c3e50;
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        .tagline {
+            color: #7f8c8d;
+            font-size: 1.3em;
+            margin-bottom: 30px;
+        }
+        .project-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+        }
+        .project-info h2 {
+            margin-bottom: 15px;
+        }
+        .project-info p {
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        .solution-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+        .solution-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+        .solution-card.recommended {
+            border-color: #28a745;
+            position: relative;
+        }
+        .recommended-badge {
+            position: absolute;
+            top: 20px;
+            right: -10px;
+            background: #28a745;
+            color: white;
+            padding: 8px 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+        .recommended-badge::before {
+            content: '⭐ ';
+        }
+        .card-header {
+            padding: 30px;
+            color: white;
+            text-align: center;
+        }
+        .card-header.solution1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-header.solution2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .card-header.solution3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        .card-header h3 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+        .card-header .subtitle {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+        .card-body {
+            padding: 30px;
+        }
+        .card-feature {
+            margin: 15px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        .card-feature::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .card-stats {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding: 8px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+        .stat-label {
+            color: #6c757d;
+            font-weight: 600;
+        }
+        .stat-value {
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        .view-details {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        .view-details:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .solution2 .view-details {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .solution3 .view-details {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        .comparison-table {
+            margin: 50px 0;
+            overflow-x: auto;
+        }
+        .comparison-table h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 2em;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        th, td {
+            padding: 15px;
+            text-align: left;
+        }
+        th {
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+        tbody tr {
+            border-bottom: 1px solid #dee2e6;
+        }
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+        .criteria {
+            font-weight: 600;
+            color: #495057;
+        }
+        .rating {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        .rating.high {
+            background: #d4edda;
+            color: #155724;
+        }
+        .rating.medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .rating.low {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .decision-guide {
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 40px 0;
+            border-left: 5px solid #00acc1;
+        }
+        .decision-guide h2 {
+            color: #006064;
+            margin-bottom: 25px;
+            font-size: 2em;
+        }
+        .decision-scenario {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        .decision-scenario h4 {
+            color: #00acc1;
+            margin-bottom: 10px;
+        }
+        .decision-scenario p {
+            color: #555;
+            line-height: 1.6;
+        }
+        .recommended-solution {
+            background: #28a745;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .questions-section {
+            background: #fff3cd;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+            border-left: 5px solid #ffc107;
+        }
+        .questions-section h2 {
+            color: #856404;
+            margin-bottom: 20px;
+        }
+        .questions-section ul {
+            margin-left: 25px;
+        }
+        .questions-section li {
+            color: #856404;
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #dee2e6;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Pouch System Solutions</h1>
+            <p class="tagline">Professional Packaging Line Options for Your Business</p>
+        </header>
+
+        <div class="project-info">
+            <h2>Project Overview</h2>
+            <p><strong>Objective:</strong> Design and implement a complete pouch packaging line capable of labeling, filling, and sealing pouches for various product types.</p>
+            <p><strong>Key Requirements:</strong></p>
+            <ul style="margin-left: 25px; margin-top: 10px;">
+                <li>Flexible pouch size handling (5-40 kg capacity range)</li>
+                <li>Integration of labeling, filling, and sealing operations</li>
+                <li>Food-grade hygiene standards compliance</li>
+                <li>Scalability for future growth</li>
+                <li>Cost-effective implementation with clear ROI</li>
+            </ul>
+        </div>
+
+        <div class="solutions-grid">
+            <!-- Solution 1 -->
+            <div class="solution-card">
+                <div class="card-header solution1">
+                    <h3>Solution 1</h3>
+                    <p class="subtitle">Basic Conveyor System</p>
+                </div>
+                <div class="card-body">
+                    <div class="card-stats">
+                        <div class="stat-row">
+                            <span class="stat-label">Investment:</span>
+                            <span class="stat-value">€150K - €250K</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Speed:</span>
+                            <span class="stat-value">25-35 bags/min</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Operators:</span>
+                            <span class="stat-value">2-3 people</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Automation:</span>
+                            <span class="stat-value">Semi-Auto</span>
+                        </div>
+                    </div>
+
+                    <div class="card-feature">Traditional linear conveyor approach</div>
+                    <div class="card-feature">Proven reliable technology</div>
+                    <div class="card-feature">Lower initial investment</div>
+                    <div class="card-feature">Easy maintenance and repair</div>
+                    <div class="card-feature">Suitable for startup operations</div>
+
+                    <a href="solution1_conveyor_system.html" class="view-details">View Detailed Solution →</a>
+                </div>
+            </div>
+
+            <!-- Solution 2 -->
+            <div class="solution-card">
+                <div class="card-header solution2">
+                    <h3>Solution 2</h3>
+                    <p class="subtitle">Robotic Integration</p>
+                </div>
+                <div class="card-body">
+                    <div class="card-stats">
+                        <div class="stat-row">
+                            <span class="stat-label">Investment:</span>
+                            <span class="stat-value">€350K - €550K</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Speed:</span>
+                            <span class="stat-value">45-60 bags/min</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Operators:</span>
+                            <span class="stat-value">1-2 people</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Automation:</span>
+                            <span class="stat-value">Fully Automated</span>
+                        </div>
+                    </div>
+
+                    <div class="card-feature">4 robotic arms for precision handling</div>
+                    <div class="card-feature">Maximum efficiency and speed</div>
+                    <div class="card-feature">Advanced quality control</div>
+                    <div class="card-feature">Industry 4.0 ready</div>
+                    <div class="card-feature">Minimal human intervention</div>
+
+                    <a href="solution2_robotic_system.html" class="view-details solution2">View Detailed Solution →</a>
+                </div>
+            </div>
+
+            <!-- Solution 3 -->
+            <div class="solution-card recommended">
+                <span class="recommended-badge">RECOMMENDED</span>
+                <div class="card-header solution3">
+                    <h3>Solution 3</h3>
+                    <p class="subtitle">Modular Hybrid System</p>
+                </div>
+                <div class="card-body">
+                    <div class="card-stats">
+                        <div class="stat-row">
+                            <span class="stat-label">Investment:</span>
+                            <span class="stat-value">€380K - €580K</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Speed:</span>
+                            <span class="stat-value">25-60 bags/min</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Operators:</span>
+                            <span class="stat-value">3→2→1 people</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Automation:</span>
+                            <span class="stat-value">Phased Scaling</span>
+                        </div>
+                    </div>
+
+                    <div class="card-feature">Start small, scale strategically</div>
+                    <div class="card-feature">Spread investment over 12-18 months</div>
+                    <div class="card-feature">Lowest financial risk</div>
+                    <div class="card-feature">Test and optimize at each phase</div>
+                    <div class="card-feature">Best of conveyor + robotic systems</div>
+
+                    <a href="solution3_hybrid_system.html" class="view-details solution3">View Detailed Solution →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="comparison-table">
+            <h2>Detailed Comparison Matrix</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Criteria</th>
+                        <th>Solution 1: Conveyor</th>
+                        <th>Solution 2: Robotic</th>
+                        <th>Solution 3: Hybrid</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="criteria">Initial Investment</td>
+                        <td><span class="rating high">LOW</span> €150-250K</td>
+                        <td><span class="rating low">HIGH</span> €350-550K</td>
+                        <td><span class="rating medium">MEDIUM</span> €180-280K (Phase 1)</td>
+                    </tr>
+                    <tr>
+                        <td class="criteria">Production Speed</td>
+                        <td><span class="rating medium">MEDIUM</span> 25-35 bags/min</td>
+                        <td><span class="rating high">HIGH</span> 45-60 bags/min</td>
+                        <td><span class="rating high">SCALABLE</span> 25→60 bags/min</td>
+                    </tr>
+                    <tr>
+                        <td class="criteria">Labor Requirements</td>
+                        <td><span class="rating low">HIGH</span> 2-3 operators</td>
+                        <td><span class="rating high">LOW</span> 1-2 operators</td>
+                        <td><span class="rating high">REDUCING</span> 3→2→1 operators</td>
+                    </tr>
+                    <tr>
+                        <td class="criteria">Maintenance Complexity</td>
+                        <td><span class="rating high">SIMPLE</span> Easy repairs</td>
+                        <td><span class="rating low">COMPLEX</span> Specialized techs</td>
+                        <td><span class="rating medium">MODERATE</span> Gradual complexity</td>
+                    </tr>
+                    <tr>
+                        <td class="criteria">Flexibility</td>
+                        <td><span class="rating medium">MODERATE</span> Manual adjustments</td>
+                        <td><span class="rating high">HIGH</span> Quick changeover</td>
+                        <td><span class="rating high">VERY HIGH</span> Adaptive system</td>
+                    </tr>
+                    <tr>
+                        <td class="criteria">Quality Control</td>
+                        <td><span class="rating medium">MANUAL</span> Operator inspection</td>
+                        <td><span class="rating high">AUTOMATED</span> Vision systems</td>
+                        <td><span class="rating high">PHASED</span> Manual→Automated</td>
+                    </tr>
+                    <tr>
+                        <td class="criteria">Floor Space</td>
+                        <td><span class="rating low">LARGE</span> Linear layout</td>
+                        <td><span class="rating high">COMPACT</span> Optimized</td>
+                        <td><span class="rating medium">MODERATE</span> Efficient layout</td>
+                    </tr>
+                    <tr>
+                        <td class="criteria">Implementation Time</td>
+                        <td><span class="rating high">FAST</span> 2-3 months</td>
+                        <td><span class="rating low">SLOW</span> 4-6 months</td>
+                        <td><span class="rating high">PHASED</span> 3 mo + upgrades</td>
+                    </tr>
+                    <tr>
+                        <td class="criteria">ROI Timeline</td>
+                        <td><span class="rating high">IMMEDIATE</span> Start producing</td>
+                        <td><span class="rating medium">DELAYED</span> 2-3 years</td>
+                        <td><span class="rating high">CONTINUOUS</span> Each phase pays off</td>
+                    </tr>
+                    <tr>
+                        <td class="criteria">Risk Level</td>
+                        <td><span class="rating high">LOW</span> Proven technology</td>
+                        <td><span class="rating low">MEDIUM-HIGH</span> Big upfront bet</td>
+                        <td><span class="rating high">VERY LOW</span> Incremental risk</td>
+                    </tr>
+                    <tr>
+                        <td class="criteria">Scalability</td>
+                        <td><span class="rating medium">MODERATE</span> Can add stations</td>
+                        <td><span class="rating high">HIGH</span> Add more robots</td>
+                        <td><span class="rating high">EXCELLENT</span> Built-in growth path</td>
+                    </tr>
+                    <tr>
+                        <td class="criteria">Technology Future</td>
+                        <td><span class="rating low">LIMITED</span> Mature technology</td>
+                        <td><span class="rating high">ADVANCED</span> Industry 4.0</td>
+                        <td><span class="rating high">ADAPTIVE</span> Latest tech in phases</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="decision-guide">
+            <h2>Decision Guide: Which Solution is Right for You?</h2>
+
+            <div class="decision-scenario">
+                <h4>Choose Solution 1 (Basic Conveyor) If:</h4>
+                <p>
+                    • You're a startup or small business with limited capital (under €300K)<br>
+                    • You need to start production immediately with proven technology<br>
+                    • Your production volume is moderate (under 10,000 pouches/day)<br>
+                    • You have available labor force and labor costs are reasonable<br>
+                    • You prefer simple, easy-to-maintain equipment<br>
+                    • You're testing the market before major investment
+                </p>
+                <span class="recommended-solution">Best for: Startups & Budget-Conscious Operations</span>
+            </div>
+
+            <div class="decision-scenario">
+                <h4>Choose Solution 2 (Robotic Integration) If:</h4>
+                <p>
+                    • You have strong capital availability (€500K+)<br>
+                    • You need high production volumes from day one (20,000+ pouches/day)<br>
+                    • Labor costs are high or workers are difficult to find<br>
+                    • You require maximum quality control and traceability<br>
+                    • You have technical staff who can maintain robotic systems<br>
+                    • You need 24/7 unmanned operation capability<br>
+                    • You're replacing an existing line (not starting fresh)
+                </p>
+                <span class="recommended-solution">Best for: Established Companies & High-Volume Operations</span>
+            </div>
+
+            <div class="decision-scenario">
+                <h4>Choose Solution 3 (Modular Hybrid) If:</h4>
+                <p>
+                    • You want to minimize financial risk while planning for growth<br>
+                    • You prefer to test and validate before scaling investment<br>
+                    • You want the option to adjust based on actual production data<br>
+                    • You need to generate revenue quickly but plan long-term automation<br>
+                    • You want to spread capital expenditure over 12-18 months<br>
+                    • You value flexibility and want the best of both approaches<br>
+                    • You're building a business case for future investment rounds
+                </p>
+                <span class="recommended-solution">Best for: Most Businesses - Balanced Risk & Growth</span>
+            </div>
+        </div>
+
+        <div class="questions-section">
+            <h2>Key Questions to Answer Before Final Decision</h2>
+            <ul>
+                <li><strong>Space:</strong> How much floor area do you have available for equipment? What is the shape of your working area?</li>
+                <li><strong>Product:</strong> What will the pouches be filled with? What are the exact dimensions of the pouches?</li>
+                <li><strong>Volume:</strong> What is your target daily/hourly production rate? Do you expect volume to grow significantly?</li>
+                <li><strong>Budget:</strong> What is your total available capital? Can you phase investment over time?</li>
+                <li><strong>Timeline:</strong> When do you need to start production? Is there urgency or can you wait for full automation?</li>
+                <li><strong>Labor:</strong> How many operators can you dedicate to this line? What are your local labor costs?</li>
+                <li><strong>Sealing:</strong> What type of sealing is needed? Heat seal, zipper application, or push-fit closure?</li>
+                <li><strong>Manufacturers:</strong> Do you have preferred equipment suppliers (SmartPac, Audion, Votech, etc.)?</li>
+                <li><strong>Maintenance:</strong> Do you have in-house technical staff or need external maintenance contracts?</li>
+                <li><strong>Transport:</strong> What is the distance from magazine to assembly line? Can conveyor belts fit?</li>
+                <li><strong>Quality:</strong> What level of quality inspection is required? Is manual checking sufficient?</li>
+                <li><strong>End-to-End:</strong> Do you need a complete integrated solution or can it be modular?</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p><strong>Project:</strong> PauchSystem - Pouch Packaging Line Solutions</p>
+            <p><strong>Date:</strong> November 4, 2025</p>
+            <p style="margin-top: 15px; font-size: 0.9em;">Based on brainstorming session and research from SmartPac, Audion, Votech, Unified Flex, ACB, Hongsbelt, and Alfarobot sources</p>
+        </div>
+    </div>
+</body>
+</html>

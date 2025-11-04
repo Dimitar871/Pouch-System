@@ -1,0 +1,38 @@
+=====================================================
+   HOW TO RUN YOUR PAUCHSYSTEM WEBSITE
+=====================================================
+
+YOUR SERVER IS ALREADY RUNNING!
+
+Open your web browser and go to:
+
+    http://localhost:8080
+
+
+What you'll see:
+- Main overview page with all 3 solutions
+- Click "View Detailed Solution" to see each solution's page
+- Each solution has its own unique design and content:
+  * Solution 1: Purple gradient - Conveyor System
+  * Solution 2: Pink gradient - Robotic System
+  * Solution 3: Blue gradient - Hybrid System
+- Click "Back to Overview" to return to main page
+
+
+IMPORTANT: Don't double-click the HTML files!
+Always use the URL above to access your site.
+
+
+To STOP the server:
+- Press Ctrl+C in the terminal window
+
+
+To START the server again:
+1. Open terminal/command prompt
+2. cd C:\Users\User\Desktop\PauchSystem
+3. python -m http.server 8080
+4. Go to http://localhost:8080 in your browser
+
+
+That's it! Enjoy your site! 🚀
+=====================================================

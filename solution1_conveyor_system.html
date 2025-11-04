@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solution 1: Basic Conveyor-Based System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            font-size: 1.2em;
+        }
+        .process-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .step {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .step:hover {
+            transform: translateX(10px);
+        }
+        .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-right: 25px;
+        }
+        .step-content {
+            flex: 1;
+        }
+        .step-title {
+            font-size: 1.5em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .step-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .equipment-image {
+            width: 200px;
+            height: 150px;
+            object-fit: contain;
+            border-radius: 10px;
+            background: white;
+            padding: 10px;
+            margin-left: 20px;
+        }
+        .arrow {
+            text-align: center;
+            font-size: 40px;
+            color: #667eea;
+            margin: 10px 0;
+        }
+        .specs {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        .specs h4 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        .specs ul {
+            margin-left: 20px;
+            color: #555;
+        }
+        .advantages {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            margin-top: 40px;
+            border-radius: 8px;
+        }
+        .advantages h3 {
+            color: #155724;
+            margin-bottom: 15px;
+        }
+        .advantages ul {
+            margin-left: 20px;
+            color: #155724;
+        }
+        .cost-estimate {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+        .cost-estimate h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" style="display: inline-block; margin-bottom: 20px; color: #667eea; text-decoration: none; font-weight: bold; font-size: 1.1em;">← Back to Overview</a>
+        <h1>Solution 1: Basic Conveyor-Based System</h1>
+        <p class="subtitle">Traditional Linear Approach - Cost-Effective and Reliable</p>
+
+        <div class="process-flow">
+            <!-- Step 1: Pouch Magazine -->
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <div class="step-title">Pouch Magazine / Storage</div>
+                    <div class="step-description">
+                        Pre-formed pouches are stored in a magazine ready for the production line.
+                        Manual or semi-automatic loading onto the conveyor system.
+                    </div>
+                    <div class="specs">
+                        <h4>Specifications:</h4>
+                        <ul>
+                            <li>Capacity: 500-1000 pouches</li>
+                            <li>Manual loading or automatic feeder option</li>
+                            <li>Compatible with various pouch sizes</li>
+                        </ul>
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1565883222439-6423c84d2faa?w=300&h=300&fit=crop" alt="Magazine system" class="equipment-image">
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <!-- Step 2: Conveyor Transport -->
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <div class="step-title">PU Conveyor Belt Transport</div>
+                    <div class="step-description">
+                        ACB PU conveyor belts with added carriers transport pouches to the labeling station.
+                        Smooth, hygienic surface suitable for food-grade applications.
+                    </div>
+                    <div class="specs">
+                        <h4>Specifications:</h4>
+                        <ul>
+                            <li>Material: Food-grade PU (Polyurethane)</li>
+                            <li>Belt width: Adjustable based on pouch size</li>
+                            <li>Speed: Variable, up to 30 m/min</li>
+                            <li>Colors: Green, white, or blue options</li>
+                        </ul>
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=300&h=300&fit=crop" alt="PU Conveyor" class="equipment-image">
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <!-- Step 3: Labeling -->
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <div class="step-title">Automatic Labeling Station</div>
+                    <div class="step-description">
+                        Pouches receive labels as they pass through the labeling machine.
+                        Can apply front, back, or wrap-around labels depending on requirements.
+                    </div>
+                    <div class="specs">
+                        <h4>Specifications:</h4>
+                        <ul>
+                            <li>Label application speed: Up to 60 labels/min</li>
+                            <li>Label types: Adhesive, thermal, or pressure-sensitive</li>
+                            <li>Positioning accuracy: ±1mm</li>
+                            <li>Integration with conveyor system</li>
+                        </ul>
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1565883222439-6423c84d2faa?w=300&h=300&fit=crop&sat=-100&bri=20" alt="Labeling station" class="equipment-image">
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <!-- Step 4: Filling Station -->
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <div class="step-title">Pouch Filling Station</div>
+                    <div class="step-description">
+                        <strong>Option A (Heavy Weight 5-40kg):</strong> Votech VLR-B with servo-controlled metering
+                        for accurate filling of heavy products like powders, granules.
+                        <br><br>
+                        <strong>Option B (Smaller Pouches):</strong> Unified Flex Doy Rotary with 8-station rotary
+                        mechanism for high-speed filling up to 40 bags/min.
+                    </div>
+                    <div class="specs">
+                        <h4>Votech VLR-B Specifications:</h4>
+                        <ul>
+                            <li>Weight range: 5-40 kg</li>
+                            <li>Capacity: Up to 400 bags/hour</li>
+                            <li>Bag materials: Paper, PE, laminated PP</li>
+                            <li>Stainless steel construction</li>
+                        </ul>
+                        <h4 style="margin-top: 15px;">Unified Flex Doy Rotary Specifications:</h4>
+                        <ul>
+                            <li>Speed: 40 bags/minute</li>
+                            <li>Max bag size: 15.74" x 22.83"</li>
+                            <li>8-station rotary mechanism</li>
+                            <li>Siemens PLC control with 7" touchscreen</li>
+                        </ul>
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=300&h=300&fit=crop" alt="Filling machine" class="equipment-image">
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <!-- Step 5: Sealing Station -->
+            <div class="step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <div class="step-title">Sealing Station</div>
+                    <div class="step-description">
+                        Integrated sealing mechanism (included in filling machines above) uses heat sealing
+                        or modified roller system for push-fit closures. Ensures airtight seal for product preservation.
+                    </div>
+                    <div class="specs">
+                        <h4>Specifications:</h4>
+                        <ul>
+                            <li>Sealing methods: Heat seal, ultrasonic, or mechanical closure</li>
+                            <li>Temperature-controlled sealing bars</li>
+                            <li>Zipper application option available</li>
+                            <li>Quality check sensors for seal integrity</li>
+                        </ul>
+                    </div>
+                </div>
+                <img src="https://unifiedflex.com/wp-content/uploads/2024/07/Stand-Up-Pouch-Machines-Doy-Rotary.jpg" alt="Sealing system" class="equipment-image">
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <!-- Step 6: Output Conveyor -->
+            <div class="step">
+                <div class="step-number">6</div>
+                <div class="step-content">
+                    <div class="step-title">Output Collection & Boxing</div>
+                    <div class="step-description">
+                        Finished pouches are transported via modular conveyor belt to collection area or
+                        automatic boxing station. Can include sorting and quality inspection.
+                    </div>
+                    <div class="specs">
+                        <h4>Specifications:</h4>
+                        <ul>
+                            <li>Modular plastic belt for easy configuration</li>
+                            <li>Optional automatic stacking/boxing</li>
+                            <li>Quality inspection cameras</li>
+                            <li>Collection bins or palletizing system</li>
+                        </ul>
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1565883222439-6423c84d2faa?w=300&h=300&fit=crop&hue=180" alt="Output conveyor" class="equipment-image">
+            </div>
+        </div>
+
+        <div class="advantages">
+            <h3>Advantages of Solution 1:</h3>
+            <ul>
+                <li><strong>Cost-Effective:</strong> Lower initial investment compared to fully automated systems</li>
+                <li><strong>Reliable:</strong> Proven technology with minimal downtime</li>
+                <li><strong>Easy Maintenance:</strong> Simple mechanical systems, easy to repair</li>
+                <li><strong>Scalable:</strong> Can easily add more stations or upgrade components</li>
+                <li><strong>Flexible:</strong> Handles various pouch sizes with minimal changeover</li>
+                <li><strong>Operator-Friendly:</strong> Requires 2-3 operators for full line supervision</li>
+            </ul>
+        </div>
+
+        <div class="cost-estimate">
+            <h3>Estimated Investment Range:</h3>
+            <p><strong>Total System Cost: €150,000 - €250,000</strong></p>
+            <ul>
+                <li>Conveyor belts (PU + Modular): €15,000 - €30,000</li>
+                <li>Labeling machine: €20,000 - €40,000</li>
+                <li>Filling machine: €80,000 - €140,000 (depends on model)</li>
+                <li>Sealing integration: Included in filling machine</li>
+                <li>Controls & integration: €15,000 - €25,000</li>
+                <li>Installation & training: €20,000 - €15,000</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding-top: 30px; border-top: 2px solid #dee2e6;">
+            <a href="index.html" style="display: inline-block; padding: 15px 40px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 10px; font-weight: bold; font-size: 1.1em; transition: transform 0.3s ease;">← Back to Overview</a>
+        </div>
+    </div>
+</body>
+</html>

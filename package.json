@@ -1,0 +1,22 @@
+{
+  "name": "pauchsystem",
+  "version": "1.0.0",
+  "description": "Pouch Packaging System Solutions - Professional packaging line options",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve . -l ${PORT:-3000}",
+    "build": "echo 'No build step required for static site'"
+  },
+  "keywords": [
+    "packaging",
+    "pouch",
+    "conveyor",
+    "robotic",
+    "automation"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "serve": "^14.2.1"
+  }
+}
