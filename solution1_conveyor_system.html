@@ -137,11 +137,29 @@
             color: #856404;
             margin-bottom: 10px;
         }
+        .picked-badge {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            display: inline-block;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+        .picked-badge::before {
+            content: '✓ ';
+            font-size: 1.3em;
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <a href="index.html" style="display: inline-block; margin-bottom: 20px; color: #667eea; text-decoration: none; font-weight: bold; font-size: 1.1em;">← Back to Overview</a>
+        <div style="text-align: center;">
+            <span class="picked-badge">SELECTED SOLUTION</span>
+        </div>
         <h1>Solution 1: Basic Conveyor-Based System</h1>
         <p class="subtitle">Traditional Linear Approach - Cost-Effective and Reliable</p>
 
@@ -197,22 +215,23 @@
             <div class="step">
                 <div class="step-number">3</div>
                 <div class="step-content">
-                    <div class="step-title">Automatic Labeling Station</div>
+                    <div class="step-title">Paxiom LBLR Lay Flat Bag Labeler</div>
                     <div class="step-description">
-                        Pouches receive labels as they pass through the labeling machine.
-                        Can apply front, back, or wrap-around labels depending on requirements.
+                        <strong>Paxiom LBLR Lay Flat Bag Labeler</strong> - A semiautomatic labeling system that allows for manual product feeding prior to the application of the adhesive label to either the front or back of a premade pouch. This reliable system integrates seamlessly with the conveyor, providing precise label placement for flat pouches.
                     </div>
                     <div class="specs">
                         <h4>Specifications:</h4>
                         <ul>
-                            <li>Label application speed: Up to 60 labels/min</li>
-                            <li>Label types: Adhesive, thermal, or pressure-sensitive</li>
-                            <li>Positioning accuracy: ±1mm</li>
-                            <li>Integration with conveyor system</li>
+                            <li>System Type: Semiautomatic labeling</li>
+                            <li>Application: Front or back adhesive label application</li>
+                            <li>Compatible with: Premade pouches (lay flat bags)</li>
+                            <li>Feeding: Manual product feeding</li>
+                            <li>Integration: Designed for conveyor system integration</li>
+                            <li>Label Type: Adhesive labels</li>
                         </ul>
                     </div>
                 </div>
-                <img src="https://images.unsplash.com/photo-1565883222439-6423c84d2faa?w=300&h=300&fit=crop&sat=-100&bri=20" alt="Labeling station" class="equipment-image">
+                <img src="https://www.paxiom.com/wp-content/uploads/2021/05/Lay-Flat-Bag-Labeler.jpg" alt="Paxiom LBLR Lay Flat Bag Labeler" class="equipment-image">
             </div>
 
             <div class="arrow">↓</div>

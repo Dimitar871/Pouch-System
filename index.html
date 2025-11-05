@@ -74,6 +74,10 @@
             border-color: #28a745;
             position: relative;
         }
+        .solution-card.picked {
+            border-color: #20c997;
+            position: relative;
+        }
         .recommended-badge {
             position: absolute;
             top: 20px;
@@ -88,6 +92,21 @@
         }
         .recommended-badge::before {
             content: '⭐ ';
+        }
+        .picked-badge {
+            position: absolute;
+            top: 20px;
+            right: -10px;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 8px 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+        .picked-badge::before {
+            content: '✓ ';
         }
         .card-header {
             padding: 30px;
@@ -323,7 +342,8 @@
 
         <div class="solutions-grid">
             <!-- Solution 1 -->
-            <div class="solution-card">
+            <div class="solution-card picked">
+                <span class="picked-badge">SELECTED</span>
                 <div class="card-header solution1">
                     <h3>Solution 1</h3>
                     <p class="subtitle">Basic Conveyor System</p>
@@ -395,8 +415,7 @@
             </div>
 
             <!-- Solution 3 -->
-            <div class="solution-card recommended">
-                <span class="recommended-badge">RECOMMENDED</span>
+            <div class="solution-card">
                 <div class="card-header solution3">
                     <h3>Solution 3</h3>
                     <p class="subtitle">Modular Hybrid System</p>

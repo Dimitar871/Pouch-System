@@ -27,3 +27,6 @@ Thumbs.db
 # Logs
 logs/
 *.log
+
+# Claude Code settings
+.claude/
